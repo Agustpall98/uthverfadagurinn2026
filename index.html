@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Úthverfadagurinn – Slick iOS Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:2rem 1rem;
+  color:#0f172a;
+  overflow-x:hidden;
+  position:relative;
+  /* Placeholder aerial style bakgrunn */
+  background: url('https://images.unsplash.com/photo-1597836604554-f0cbb73b61d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8cmV5a2phdmlrJTIwYXVyaWFsfGVufDB8fDB8fA&ixlib=rb-4.0.3&q=80&w=1920') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Overlay blur/light */
+body::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+  z-index:0;
+}
+
+/* Floating particles */
+.particle{
+  position:absolute;
+  border-radius:50%;
+  background: rgba(255,255,255,0.4);
+  pointer-events:none;
+  animation: float 20s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes float{
+  0% {transform: translateY(0) translateX(0);}
+  50% {transform: translateY(-200px) translateX(100px);}
+  100% {transform: translateY(-400px) translateX(-100px);}
+}
+
+/* Container */
+.container{
+  max-width:800px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  z-index:2;
+  position:relative;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Header */
+h1{
+  font-size:2.8rem;
+  color:#0288d1;
+  margin-bottom:0.25rem;
+}
+.subtitle{
+  color:#64748b;
+  margin-bottom:2rem;
+}
+
+/* Countdown */
+#countdown{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom:2rem;
+}
+.time-box{
+  background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+  backdrop-filter: blur(14px);
+  border-radius:18px;
+  padding:1rem 1.5rem;
+  min-width:90px;
+  text-align:center;
+  box-shadow:0 12px 28px rgba(0,0,0,0.08);
+  font-weight:700;
+  font-size:1.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.time-box::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+  transform: rotate(45deg);
+  animation: shimmer 2s infinite linear;
+}
+@keyframes shimmer{
+  0%{transform: rotate(45deg) translateX(-200%);}
+  100%{transform: rotate(45deg) translateX(200%);}
+}
+.label{
+  display:block;
+  font-size:0.85rem;
+  color:#64748b;
+  margin-top:0.25rem;
+  font-weight:500;
+}
+
+/* Schedule */
+.schedule{
+  width:100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+  backdrop-filter: blur(14px);
+  border-radius:18px;
+  padding:2rem 1.5rem;
+  box-shadow:0 14px 40px rgba(0,0,0,0.08);
+  margin-bottom:2rem;
+  opacity:0;
+  animation: fadeIn 1.5s ease forwards;
+  animation-delay:0.5s;
+}
+.schedule h2{
+  text-align:center;
+  margin-bottom:1rem;
+  color:#0288d1;
+}
+.slot{
+  margin-bottom:0.75rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius:12px;
+  padding:0.75rem 1rem;
+}
+.slot:hover{
+  transform: translateY(-3px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.1);
+}
+.divider{
+  text-align:center;
+  color:#94a3b8;
+  margin:1rem 0;
+}
+
+/* Footer */
+footer{
+  color:#64748b;
+  font-size:0.9rem;
+  margin-top:1rem;
+  text-align:center;
+}
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:600px){
+  h1{font-size:2rem;}
+  .time-box{min-width:65px;font-size:1.2rem;padding:0.8rem 1rem;}
+  .schedule{padding:1.5rem 1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<script>
+for(let i=0;i<30;i++){
+  const p=document.createElement('div');
+  p.classList.add('particle');
+  p.style.width=(Math.random()*8+4)+'px';
+  p.style.height=(Math.random()*8+4)+'px';
+  p.style.left=Math.random()*100+'%';
+  p.style.top=Math.random()*100+'%';
+  p.style.animationDuration=(15+Math.random()*10)+'s';
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="container">
+  <h1>ÚTHVERFADAGURINN</h1>
+  <p class="subtitle">Telur niður til 3. október 2026 kl. 10:00</p>
+
+  <div id="countdown">
+    <div class="time-box"><span id="days">0</span><span class="label">Dagar</span></div>
+    <div class="time-box"><span id="hours">0</span><span class="label">Klst</span></div>
+    <div class="time-box"><span id="minutes">0</span><span class="label">Mín</span></div>
+    <div class="time-box"><span id="seconds">0</span><span class="label">Sek</span></div>
+  </div>
+
+  <section class="schedule">
+    <h2>Dagskráin (með fyrirvara um breytingar)</h2>
+    <div class="slot"><strong>Mosó – 10:00–15:30</strong><br>
+      10:00–11:30 Lágafellslaug 🏊‍♂️<br>
+      12:00–14:00 Áslákur Dart & Pool Bar 🎯 (hádegismatur)
+    </div>
+    <div class="divider">⸻</div>
+    <div class="slot"><strong>Grafarvogur – 14:30–18:00</strong><br>
+      14:30–16:30 Keiluhöllin 🎳<br>
+      17:00–18:00 Öl húsið 🍺
+    </div>
+    <div class="divider">⸻</div>
+    <div class="slot"><strong>Breiðholt – 18:00–21:30</strong><br>
+      18:00–19:30 Efri Borgarar 🍝<br>
+      20:00–21:30 Álfurinn Sportbar 🍻
+    </div>
+    <div class="divider">⸻</div>
+    <div class="slot"><strong>Hafnarfjörður – 22:00–00:00</strong><br>
+      22:00–23:00 Íslenski Rokkbarinn 🤘
+    </div>
+    <div class="divider">⸻</div>
+    <div class="slot"><strong>Kópavogur – 00:00 ♾️</strong><br>
+      Catalina – 00:00 🕺
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Úthverfadagurinn</footer>
+</div>
+
+<script>
+const target=new Date("2026-10-03T10:00:00");
+function pad(n){return String(n).padStart(2,'0');}
+function updateCountdown(){
+  const now=new Date();
+  let diff=target-now;
+  if(diff<=0){
+    document.querySelector('h1').textContent="ÚTHVERFADAGURINN ER KOMINN!";
+    document.getElementById('countdown').style.display="none";
+    return;
+  }
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff/(1000*60*60))%24);
+  const minutes=Math.floor((diff/(1000*60))%60);
+  const seconds=Math.floor((diff/1000)%60);
+  document.getElementById('days').textContent=days;
+  document.getElementById('hours').textContent=pad(hours);
+  document.getElementById('minutes').textContent=pad(minutes);
+  const secElem=document.getElementById('seconds');
+  secElem.textContent=pad(seconds);
+  secElem.style.transition='all 0.5s ease-in-out';
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
